@@ -1,0 +1,14 @@
+SEGMENT 1 — Intro (~15s)
+Meet StudyForge — the AI study copilot for students. Paste your lecture notes or your syllabus, and it turns them into a study plan, flashcards, a quiz, and a personal tutor. Everything runs on your device. No account, no uploads, no internet needed.
+
+SEGMENT 2 — Analysis (~25s)
+Here are real biology notes. One click, and StudyForge's on-device AI finds the key topics — photosynthesis, cellular respiration, mitochondria — pulls out the three deadlines, and writes a summary of the notes.
+
+SEGMENT 3 — Study plan (~25s)
+It builds a study plan around your exam date, spacing reviews one, three, and seven days after you first learn each topic. That is the S-M-2 spaced repetition algorithm — the same one used by the best flashcard apps.
+
+SEGMENT 4 — Flashcards and quiz (~35s)
+Flashcards are generated straight from your notes — definition cards and fill-in-the-blank cards. Grade yourself, and the app schedules your next review. The quiz writes its own multiple-choice questions from your material, with instant feedback and an explanation from your notes.
+
+SEGMENT 5 — Tutor and close (~25s)
+And the A-I tutor answers questions using only your notes — so it never makes things up. Ask when the midterm is, and it quotes the syllabus. StudyForge: your notes in, exam-ready out. Built for SLAY HACKS 2026.

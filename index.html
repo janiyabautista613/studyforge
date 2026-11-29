@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyForge — the AI study copilot for students</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">&#9874;</span>
+    <div>
+      <h1>StudyForge</h1>
+      <p class="tagline">Turn any notes into a study plan, flashcards &amp; quizzes — on-device AI, no account, no uploads.</p>
+    </div>
+  </div>
+  <div class="streak" id="streakBox" title="Study streak">
+    <span class="streak-num" id="streakNum">0</span>
+    <span class="streak-label">day streak</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel input-panel">
+    <div class="panel-head">
+      <h2>1. Your notes</h2>
+      <span class="hint">Paste lecture notes or a syllabus. Everything stays in your browser.</span>
+    </div>
+    <textarea id="notesInput" rows="9" placeholder="Paste your notes or syllabus here… e.g. Photosynthesis is the process by which green plants convert sunlight, water and carbon dioxide into glucose and oxygen. The midterm exam is on December 12 and covers chapters 4 to 7…"></textarea>
+    <div class="row">
+      <button class="btn primary" id="analyzeBtn">Analyze with AI</button>
+      <button class="btn" id="sampleBtn">Load sample biology notes</button>
+      <button class="btn" id="clearBtn">Clear</button>
+      <label class="file-label">Upload .txt/.md
+        <input type="file" id="fileInput" accept=".txt,.md" hidden>
+      </label>
+      <span class="status" id="analyzeStatus"></span>
+    </div>
+    <div id="analysis" class="analysis" hidden>
+      <div class="stat"><span class="stat-num" id="statWords">0</span><span class="stat-label">words</span></div>
+      <div class="stat"><span class="stat-num" id="statTopics">0</span><span class="stat-label">key topics</span></div>
+      <div class="stat"><span class="stat-num" id="statDates">0</span><span class="stat-label">deadlines found</span></div>
+      <div class="stat"><span class="stat-num" id="statRead">0 min</span><span class="stat-label">reading time</span></div>
+      <div class="topics" id="topicsBox"></div>
+      <div class="summary" id="summaryBox"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="plan" role="tab">Study Plan</button>
+    <button class="tab" data-tab="cards" role="tab">Flashcards</button>
+    <button class="tab" data-tab="quiz" role="tab">Quiz</button>
+    <button class="tab" data-tab="tutor" role="tab">AI Tutor</button>
+    <button class="tab" data-tab="progress" role="tab">Progress</button>
+  </nav>
+
+  <section class="panel tab-panel active" id="tab-plan">
+    <div class="panel-head">
+      <h2>2. Your study plan</h2>
+      <span class="hint">Spaced repetition, built from your deadlines.</span>
+    </div>
+    <div class="row">
+      <label>Exam / deadline date
+        <input type="date" id="examDate">
+      </label>
+      <label>Minutes per day
+        <input type="number" id="minsPerDay" value="30" min="10" max="180" step="5">
+      </label>
+      <button class="btn primary" id="planBtn">Build my plan</button>
+    </div>
+    <div id="planOut" class="plan-out">
+      <p class="empty">Analyze your notes first — StudyForge will pull out the deadlines and topics and schedule review sessions around them.</p>
+    </div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-cards">
+    <div class="panel-head">
+      <h2>3. Flashcards</h2>
+      <span class="hint">Auto-made from your notes. Grade yourself — the SM-2 algorithm schedules the next review.</span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="cardsBtn">Generate flashcards</button>
+      <span class="status" id="cardsStatus"></span>
+    </div>
+    <div id="cardBox" class="card-box">
+      <p class="empty">No cards yet. Generate them from your notes.</p>
+    </div>
+    <div class="row" id="gradeRow" hidden>
+      <button class="btn grade" data-grade="0">Again</button>
+      <button class="btn grade" data-grade="1">Hard</button>
+      <button class="btn grade" data-grade="2">Good</button>
+      <button class="btn grade" data-grade="3">Easy</button>
+    </div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-quiz">
+    <div class="panel-head">
+      <h2>4. Quiz yourself</h2>
+      <span class="hint">Multiple-choice questions generated from your notes, with instant feedback.</span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="quizBtn">Generate a quiz</button>
+      <span class="status" id="quizScore"></span>
+    </div>
+    <div id="quizBox" class="quiz-box">
+      <p class="empty">No quiz yet. Generate one from your notes.</p>
+    </div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-tutor">
+    <div class="panel-head">
+      <h2>5. AI Tutor</h2>
+      <span class="hint">Ask anything about your notes. Answers come only from what you pasted — no hallucinations, no internet.</span>
+    </div>
+    <div id="chatLog" class="chat-log">
+      <div class="chat-msg tutor">Hi! I read only your notes. Ask me something like “What is photosynthesis?” or “When is the midterm?”</div>
+    </div>
+    <div class="row">
+      <input type="text" id="chatInput" placeholder="Ask about your notes…" autocomplete="off">
+      <button class="btn primary" id="chatSend">Ask</button>
+      <label class="check"><input type="checkbox" id="simpleToggle"> Explain simply</label>
+    </div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-progress">
+    <div class="panel-head">
+      <h2>Your progress</h2>
+      <span class="hint">Saved on this device only.</span>
+    </div>
+    <div id="progressOut" class="progress-out">
+      <p class="empty">Study something first — your streak, mastery and quiz scores will show up here.</p>
+    </div>
+    <div class="row">
+      <button class="btn" id="resetProgress">Reset progress</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>StudyForge runs 100% on-device: TF-IDF concept extraction, sentence-ranked summaries, cloze &amp; definition flashcards, generated quizzes, retrieval tutoring and SM-2 spaced repetition. No account, no uploads, no tracking.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
